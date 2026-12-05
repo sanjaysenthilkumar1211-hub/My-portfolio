@@ -1,0 +1,22 @@
+import type { AssetManifest } from "./schema";
+
+/**
+ * Verified asset manifest mapped to the actual paths under public/.
+ * profilePhoto and resumePdf remain null until the corresponding files
+ * (/images/profile.jpg and /resume.pdf) are added to public/.
+ */
+export const assets = {
+  brandEmblem: "/images/brand-mark.svg",
+  heroModel: "/models/signature-orbital.glb",
+  heroPoster: "/images/hero-3d-poster.jpg",
+  profilePhoto: null,
+  resumePdf: null,
+} satisfies AssetManifest;
+
+export const conceptualProjectVisuals = {
+  dai: "/projects/dai/dai-concept.jpg",
+  cyberThreat: "/projects/cyber/cyber-concept.jpg",
+  edgeFusion: "/projects/edgefusion/edgefusion-concept.jpg",
+  automation: "/projects/automation/automation-concept.jpg",
+} as const;
+
