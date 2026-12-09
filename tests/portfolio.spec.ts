@@ -152,34 +152,80 @@ test.describe("Portfolio functional, responsive, 3D, AI, and security checks", (
     await expect(page).toHaveURL(/\/work\/edgefusionnet$/);
   });
 
-  test("hero renders interactive 3D-perspective avatar that responds to pointer movement", async ({
+  test("hero renders SANJAY ORBIT 3D scene with fallback, pointer motion, and reduced-motion support", async ({
     page,
+    browser,
   }) => {
     await page.goto("/");
-    const avatarCard = page.getByTestId("interactive-hero-avatar");
-    const avatarImg = page.locator('img[alt*="avatar portrait of Sanjay S."]');
-    await expect(avatarCard).toBeVisible();
-    await expect(avatarImg).toBeVisible();
+    const orbit = page.getByTestId("avatar-orbit-experience");
+    const fallbackImg = page
+      .getByTestId("avatar-orbit-fallback")
+      .locator('img[src*="sanjay-avatar-orbit-fallback"]');
 
-    const loaded = await avatarImg.evaluate(
-      (img: HTMLImageElement) => img.complete && img.naturalWidth > 0
-    );
-    expect(loaded).toBe(true);
+    await expect(orbit).toBeVisible();
+    await expect(fallbackImg).toBeAttached();
+    await expect(orbit.locator("canvas")).toBeVisible({ timeout: 12000 });
+    await expect(orbit).toHaveAttribute("data-orbit-active", "true");
 
-    await page.mouse.move(1350, 200);
-    await page.waitForTimeout(250);
-    const transformRight = await avatarCard.evaluate(
-      (el) => getComputedStyle(el).transform
-    );
+    const shotIdle = await orbit.screenshot();
+    await page.mouse.move(1350, 220);
+    await page.waitForTimeout(450);
+    const shotPointer = await orbit.screenshot();
+    expect(Buffer.compare(shotIdle, shotPointer)).not.toBe(0);
 
-    await page.mouse.move(100, 650);
-    await page.waitForTimeout(250);
-    const transformLeft = await avatarCard.evaluate(
-      (el) => getComputedStyle(el).transform
-    );
+    // Reduced-motion context must skip WebGL and show the static fallback image cleanly
+    const rmCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: "reduce",
+    });
+    const rmPage = await rmCtx.newPage();
+    await rmPage.goto("/");
+    const rmOrbit = rmPage.getByTestId("avatar-orbit-experience");
+    await expect(rmOrbit).toHaveAttribute("data-orbit-reduced-motion", "true");
+    await expect(rmOrbit).toHaveAttribute("data-orbit-fallback", "true");
+    await expect(rmOrbit.locator("canvas")).toHaveCount(0);
+    await expect(rmPage.getByTestId("avatar-orbit-fallback")).toBeVisible();
+    const rmHeadlineOpacity = await rmPage
+      .locator("main h1")
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
+    expect(rmHeadlineOpacity).toBe(1);
+    const rmFallbackOpacity = await rmPage
+      .getByTestId("avatar-orbit-fallback")
+      .evaluate((el) => {
+        let cur: HTMLElement | null = el as HTMLElement;
+        while (cur) {
+          if (Number.parseFloat(getComputedStyle(cur).opacity) < 0.99) return 0;
+          cur = cur.parentElement;
+        }
+        return 1;
+      });
+    expect(rmFallbackOpacity).toBe(1);
+    await rmCtx.close();
 
-    expect(transformRight).not.toBe("none");
-    expect(transformRight).not.toBe(transformLeft);
+    // Simulated WebGL unavailability must fall back cleanly with zero blank area
+    const noGlCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const noGlPage = await noGlCtx.newPage();
+    await noGlPage.addInitScript(() => {
+      const origGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (
+        this: HTMLCanvasElement,
+        type: string,
+        ...args: unknown[]
+      ) {
+        if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
+          return null;
+        }
+        return origGetContext.apply(this, [type, ...args] as never);
+      } as typeof origGetContext;
+    });
+    await noGlPage.goto("/");
+    const noGlOrbit = noGlPage.getByTestId("avatar-orbit-experience");
+    await expect(noGlOrbit).toHaveAttribute("data-orbit-fallback", "true");
+    await expect(noGlOrbit.locator("canvas")).toHaveCount(0);
+    await expect(noGlPage.getByTestId("avatar-orbit-fallback")).toBeVisible();
+    await noGlCtx.close();
   });
 
   test("SANJAY AI Navigator opens, validates empty prompt, and handles unconfigured state honestly", async ({

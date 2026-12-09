@@ -9,6 +9,8 @@ export const assets = {
   heroModel: "/models/signature-orbital.glb",
   heroPoster: "/images/hero-3d-poster.jpg",
   heroAvatar: "/images/hero-avatar.jpg",
+  heroOrbitTexture: "/images/sanjay-avatar.webp",
+  heroOrbitFallback: "/images/sanjay-avatar-orbit-fallback.png",
   profilePhoto: "/images/profile.jpg",
   resumePdf: null,
 } satisfies AssetManifest;
