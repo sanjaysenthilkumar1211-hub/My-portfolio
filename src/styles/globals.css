@@ -1,28 +1,68 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --color-primary: #111827;
-  --color-background: #f4f5f7;
-  --color-accent: #315efb;
-  --color-secondary: #a5aab4;
-  --color-surface: #ffffff;
-  --color-surface-muted: #ebeef2;
-  --color-border: #e2e5eb;
-  --color-border-strong: #cbd1dc;
-  --color-ink-muted: #4b5563;
-  --color-ink-subtle: #525a66;
+  --color-primary: var(--portfolio-primary);
+  --color-on-primary: var(--portfolio-on-primary);
+  --color-primary-hover: var(--portfolio-primary-hover);
+  --color-background: var(--portfolio-background);
+  --color-accent: var(--portfolio-accent);
+  --color-accent-hover: var(--portfolio-accent-hover);
+  --color-secondary: var(--portfolio-secondary);
+  --color-surface: var(--portfolio-surface);
+  --color-surface-muted: var(--portfolio-surface-muted);
+  --color-border: var(--portfolio-border);
+  --color-border-strong: var(--portfolio-border-strong);
+  --color-ink-muted: var(--portfolio-ink-muted);
+  --color-ink-subtle: var(--portfolio-ink-subtle);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :root {
+  color-scheme: light;
   --portfolio-primary: #111827;
+  --portfolio-on-primary: #ffffff;
+  --portfolio-primary-hover: #1f2937;
   --portfolio-background: #f4f5f7;
   --portfolio-accent: #315efb;
+  --portfolio-accent-hover: #244ee0;
   --portfolio-secondary: #a5aab4;
   --portfolio-surface: #ffffff;
+  --portfolio-surface-muted: #ebeef2;
   --portfolio-border: #e2e5eb;
+  --portfolio-border-strong: #cbd1dc;
+  --portfolio-ink-muted: #4b5563;
+  --portfolio-ink-subtle: #525a66;
+  --portfolio-grid-line: rgba(17, 24, 39, 0.04);
+  --portfolio-card-shadow:
+    0 1px 2px rgba(17, 24, 39, 0.03),
+    0 12px 32px -16px rgba(17, 24, 39, 0.08);
+  --portfolio-selection-bg: rgba(49, 94, 251, 0.16);
+}
+
+html.dark {
+  color-scheme: dark;
+  --portfolio-primary: #f4f5f7;
+  --portfolio-on-primary: #0b1120;
+  --portfolio-primary-hover: #e2e8f0;
+  --portfolio-background: #0b1120;
+  --portfolio-accent: #5b82ff;
+  --portfolio-accent-hover: #7596ff;
+  --portfolio-secondary: #94a3b8;
+  --portfolio-surface: #111827;
+  --portfolio-surface-muted: #1e293b;
+  --portfolio-border: #1f2937;
+  --portfolio-border-strong: #334155;
+  --portfolio-ink-muted: #cbd5e1;
+  --portfolio-ink-subtle: #9ca3af;
+  --portfolio-grid-line: rgba(244, 245, 247, 0.045);
+  --portfolio-card-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 14px 32px -16px rgba(0, 0, 0, 0.6);
+  --portfolio-selection-bg: rgba(91, 130, 255, 0.28);
 }
 
 html {
@@ -39,6 +79,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 h1,
@@ -51,26 +92,27 @@ h4,
 }
 
 ::selection {
-  background-color: rgba(49, 94, 251, 0.16);
-  color: #111827;
+  background-color: var(--portfolio-selection-bg);
+  color: var(--portfolio-primary);
 }
 
 :focus-visible {
-  outline: 2px solid #315efb;
+  outline: 2px solid var(--portfolio-accent);
   outline-offset: 2px;
 }
 
 .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--portfolio-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--portfolio-grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .editorial-card {
   background-color: var(--portfolio-surface);
   border: 1px solid var(--portfolio-border);
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03), 0 12px 32px -16px rgba(17, 24, 39, 0.08);
+  box-shadow: var(--portfolio-card-shadow);
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 @keyframes page-enter {
@@ -101,4 +143,3 @@ h4,
     transition-duration: 0.01ms !important;
   }
 }
-

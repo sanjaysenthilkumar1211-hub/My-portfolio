@@ -14,9 +14,9 @@ interface SharedButtonStyles {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white border border-primary hover:bg-[#1f2937] shadow-xs",
+    "bg-primary text-on-primary border border-primary hover:bg-primary-hover shadow-xs",
   accent:
-    "bg-accent text-white border border-accent hover:bg-[#244ee0] shadow-xs",
+    "bg-accent text-white border border-accent hover:bg-accent-hover shadow-xs",
   secondary:
     "bg-surface text-primary border border-border-strong hover:border-primary hover:bg-surface-muted/50",
   ghost:

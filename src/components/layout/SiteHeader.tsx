@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FileText, Menu, Search, X } from "lucide-react";
 import { COMMAND_PALETTE_OPEN_EVENT } from "@/components/interactions/CommandPalette";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   assets,
   primaryNavLinks,
@@ -64,10 +65,10 @@ export function SiteHeader() {
           : "border-border bg-background/85"
       )}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 rounded-lg py-1"
+          className="group inline-flex min-w-0 items-center gap-2.5 rounded-lg py-1 sm:gap-3"
           aria-label={`${profile.name} Home`}
         >
           <Image
@@ -109,13 +110,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={openCommandPalette}
             aria-label="Open quick navigation command palette"
             aria-keyshortcuts="Control+K Meta+K"
-            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-2.5 text-xs font-medium text-ink-muted transition-colors hover:border-primary hover:text-primary"
+            className="hidden h-9 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-2.5 text-xs font-medium text-ink-muted transition-colors hover:border-primary hover:text-primary min-[370px]:inline-flex"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden xl:inline">Search</span>
@@ -138,7 +141,7 @@ export function SiteHeader() {
 
           <Link
             href="/resume"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#1f2937] sm:text-sm"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-hover sm:px-3.5 sm:text-sm"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>

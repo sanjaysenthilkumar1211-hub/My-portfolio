@@ -120,8 +120,12 @@ export function SkillConstellation({
                   y1={p1.y}
                   x2={p2.x}
                   y2={p2.y}
-                  stroke={isConnected ? "#315EFB" : "#CBD1DC"}
-                  strokeOpacity={isConnected ? 0.7 : 0.6}
+                  stroke={
+                    isConnected
+                      ? "var(--portfolio-accent)"
+                      : "var(--portfolio-border-strong)"
+                  }
+                  strokeOpacity={isConnected ? 0.75 : 0.65}
                   strokeWidth={isConnected ? 0.55 : 0.35}
                 />
               );
@@ -131,7 +135,7 @@ export function SkillConstellation({
               cy="52"
               r="14"
               fill="none"
-              stroke="#E2E5EB"
+              stroke="var(--portfolio-border)"
               strokeDasharray="1.5 1.5"
               strokeWidth="0.35"
             />
@@ -168,7 +172,7 @@ export function SkillConstellation({
                 className={cn(
                   "absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border px-3.5 py-2 text-center shadow-xs transition-colors",
                   isSelected
-                    ? "z-10 border-accent bg-primary text-white ring-4 ring-accent/15"
+                    ? "z-10 border-accent bg-primary text-on-primary ring-4 ring-accent/15"
                     : "border-border-strong bg-surface text-primary hover:border-accent/60"
                 )}
               >
@@ -178,7 +182,7 @@ export function SkillConstellation({
                 <span
                   className={cn(
                     "mt-0.5 block text-[10px]",
-                    isSelected ? "text-white/80" : "text-ink-subtle"
+                    isSelected ? "text-on-primary/80" : "text-ink-subtle"
                   )}
                 >
                   {category.skills.length} skills
@@ -206,12 +210,17 @@ export function SkillConstellation({
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors",
                   isSelected
-                    ? "border-accent bg-primary text-white"
+                    ? "border-accent bg-primary text-on-primary"
                     : "border-border bg-background text-primary"
                 )}
               >
                 <span>{category.title}</span>
-                <span className={cn("text-xs", isSelected ? "text-white/80" : "text-ink-subtle")}>
+                <span
+                  className={cn(
+                    "text-xs",
+                    isSelected ? "text-on-primary/80" : "text-ink-subtle"
+                  )}
+                >
                   {category.skills.length}
                 </span>
               </button>

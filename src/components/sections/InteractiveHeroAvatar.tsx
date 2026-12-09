@@ -138,7 +138,7 @@ export function InteractiveHeroAvatar() {
 
           <div
             style={reducedMotion ? undefined : { transform: "translateZ(20px)" }}
-            className="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-primary/80 px-3 py-1.5 text-white backdrop-blur-md"
+            className="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1120]/85 px-3 py-1.5 text-white backdrop-blur-md"
           >
             <Image
               src={assets.brandEmblem}

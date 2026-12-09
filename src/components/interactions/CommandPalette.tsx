@@ -155,7 +155,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-primary/45 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-16 backdrop-blur-xs sm:pt-24 dark:bg-black/70"
       onClick={(e) => {
         if (e.target === e.currentTarget) closePalette();
       }}
@@ -213,7 +213,7 @@ export function CommandPalette() {
                     className={cn(
                       "flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors",
                       isHighlighted
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-on-primary"
                         : "text-primary hover:bg-background"
                     )}
                   >
@@ -225,7 +225,7 @@ export function CommandPalette() {
                         <p
                           className={cn(
                             "truncate text-xs",
-                            isHighlighted ? "text-white/75" : "text-ink-subtle"
+                            isHighlighted ? "text-on-primary/75" : "text-ink-subtle"
                           )}
                         >
                           {route.description}
@@ -236,7 +236,7 @@ export function CommandPalette() {
                       <span
                         className={cn(
                           "hidden text-[11px] sm:inline",
-                          isHighlighted ? "text-white/75" : "text-ink-subtle"
+                          isHighlighted ? "text-on-primary/75" : "text-ink-subtle"
                         )}
                       >
                         {route.href}

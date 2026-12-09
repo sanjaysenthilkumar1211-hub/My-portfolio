@@ -54,7 +54,7 @@ export default function ResumePage() {
                 <a
                   href={resumePath}
                   download
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-[#1f2937]"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume PDF</span>

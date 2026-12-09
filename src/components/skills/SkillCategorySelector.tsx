@@ -73,7 +73,7 @@ export function SkillCategorySelector({
               className={cn(
                 "shrink-0 cursor-pointer rounded-xl border px-4 py-3.5 text-left transition-all lg:shrink",
                 isSelected
-                  ? "border-primary bg-primary text-white shadow-xs"
+                  ? "border-primary bg-primary text-on-primary shadow-xs"
                   : "border-border bg-surface text-primary hover:border-border-strong hover:bg-background"
               )}
             >
@@ -85,7 +85,7 @@ export function SkillCategorySelector({
                   className={cn(
                     "rounded-md px-2 py-0.5 text-[11px] font-medium",
                     isSelected
-                      ? "bg-white/15 text-white"
+                      ? "bg-on-primary/15 text-on-primary"
                       : "bg-background text-ink-subtle"
                   )}
                 >

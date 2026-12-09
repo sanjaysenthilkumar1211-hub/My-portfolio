@@ -145,7 +145,7 @@ export function ContactForm() {
           className="mt-1.5 w-full rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm text-primary placeholder:text-secondary focus:border-accent focus:outline-none"
         />
         {errors.name && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{errors.name}</span>
           </p>
@@ -167,7 +167,7 @@ export function ContactForm() {
           className="mt-1.5 w-full rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm text-primary placeholder:text-secondary focus:border-accent focus:outline-none"
         />
         {errors.email && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{errors.email}</span>
           </p>
@@ -204,7 +204,7 @@ export function ContactForm() {
           className="mt-1.5 w-full rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm text-primary placeholder:text-secondary focus:border-accent focus:outline-none"
         />
         {errors.message && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{errors.message}</span>
           </p>
@@ -214,9 +214,9 @@ export function ContactForm() {
       {deliveredMessage && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs leading-relaxed text-emerald-900"
+          className="flex items-start gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs leading-relaxed text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-100"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           <span>{deliveredMessage}</span>
         </div>
       )}
@@ -224,15 +224,15 @@ export function ContactForm() {
       {fallbackNotice && (
         <div
           role="status"
-          className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-primary"
+          className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-primary dark:border-amber-700/60 dark:bg-amber-950/60 dark:text-amber-100"
         >
           <p className="flex items-start gap-2">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
             <span>{fallbackNotice.message}</span>
           </p>
           <a
             href={fallbackNotice.mailto}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1f2937]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-on-primary transition-colors hover:bg-primary-hover"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Open Pre-Filled Email Draft</span>
@@ -244,7 +244,7 @@ export function ContactForm() {
       {serverError && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700"
+          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{serverError}</span>

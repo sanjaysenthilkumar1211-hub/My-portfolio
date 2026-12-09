@@ -214,13 +214,13 @@ export function SanjayNavigator() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open SANJAY AI — Portfolio Navigator"
-          className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-border-strong bg-primary px-4 py-3 text-sm font-medium text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#1f2937] sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-border-strong bg-primary px-4 py-3 text-sm font-medium text-on-primary shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-primary-hover sm:right-6 sm:bottom-6"
         >
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
           </span>
-          <Sparkles className="h-4 w-4 text-white" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 text-on-primary" aria-hidden="true" />
           <span className="font-display text-xs font-semibold tracking-wide sm:text-sm">
             SANJAY AI
           </span>
@@ -236,7 +236,7 @@ export function SanjayNavigator() {
           className="fixed right-3 bottom-3 left-3 z-50 flex max-h-[min(620px,calc(100dvh-5.5rem))] flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl sm:right-6 sm:bottom-6 sm:left-auto sm:w-[410px]"
         >
           {/* Header */}
-          <header className="flex items-center justify-between gap-3 border-b border-border bg-primary px-4 py-3.5 text-white">
+          <header className="flex items-center justify-between gap-3 border-b border-border bg-[#111827] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/20 text-white">
                 <Bot className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -300,9 +300,9 @@ export function SanjayNavigator() {
                   className={cn(
                     "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
                     msg.role === "user"
-                      ? "rounded-br-xs bg-primary text-white"
+                      ? "rounded-br-xs bg-primary text-on-primary"
                       : msg.role === "system-notice"
-                        ? "rounded-bl-xs border border-amber-300/70 bg-amber-50 text-primary"
+                        ? "rounded-bl-xs border border-amber-300/70 bg-amber-50 text-primary dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-100"
                         : "rounded-bl-xs border border-border bg-surface text-primary shadow-2xs"
                   )}
                 >
@@ -367,7 +367,7 @@ export function SanjayNavigator() {
           {errorMessage && (
             <div
               role="alert"
-              className="flex items-center gap-2 border-t border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700"
+              className="flex items-center gap-2 border-t border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errorMessage}</span>
@@ -399,7 +399,7 @@ export function SanjayNavigator() {
               type="submit"
               disabled={loading}
               aria-label="Send message"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary text-on-primary transition-colors hover:bg-accent hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>

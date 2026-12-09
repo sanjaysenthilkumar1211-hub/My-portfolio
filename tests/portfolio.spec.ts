@@ -280,5 +280,56 @@ test.describe("Portfolio functional, responsive, 3D, AI, and security checks", (
       }
     }
   });
+
+  test("theme toggle switches light and dark modes across pages and persists after reload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const toggle = page.locator('[data-testid="theme-toggle"]').first();
+    await expect(toggle).toBeVisible();
+
+    const initialHasDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    expect(initialHasDark).toBe(false);
+
+    const lightBg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor
+    );
+    expect(lightBg).toBe("rgb(244, 245, 247)");
+
+    await toggle.click();
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.classList.contains("dark"))
+      )
+      .toBe(true);
+
+    await expect
+      .poll(() =>
+        page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+      )
+      .toBe("rgb(11, 17, 32)");
+
+    await page.goto("/work");
+    const workHasDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    expect(workHasDark).toBe(true);
+
+    await page.reload();
+    const reloadedHasDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    expect(reloadedHasDark).toBe(true);
+
+    await page.locator('[data-testid="theme-toggle"]').first().click();
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.classList.contains("dark"))
+      )
+      .toBe(false);
+  });
 });
 

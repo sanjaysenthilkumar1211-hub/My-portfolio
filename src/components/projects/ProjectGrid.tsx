@@ -51,7 +51,7 @@ export function ProjectGrid({
                   className={cn(
                     "cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm",
                     active
-                      ? "border-primary bg-primary text-white"
+                      ? "border-primary bg-primary text-on-primary"
                       : "border-border-strong bg-surface text-ink-muted hover:border-primary hover:text-primary"
                   )}
                 >

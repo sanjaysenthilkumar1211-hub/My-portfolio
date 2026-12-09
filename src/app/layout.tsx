@@ -6,6 +6,7 @@ import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { CommandPalette } from "@/components/interactions/CommandPalette";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { assets, profile } from "@/content";
 import { buildStructuredData, getSiteUrl, isIndexingAllowed } from "@/lib/seo";
 import { SITE_META } from "@/lib/tokens";
@@ -24,6 +25,8 @@ const inter = Inter({
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('sanjay-portfolio-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`;
 
 export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
@@ -72,7 +75,10 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F4F5F7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F5F7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -85,28 +91,37 @@ export default function RootLayout({
   const structuredData = buildStructuredData();
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${inter.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col bg-background text-primary antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <MotionProvider>
-          <ScrollProgress />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-          >
-            Skip to main content
-          </a>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <CommandPalette />
-          <SanjayNavigator />
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <ScrollProgress />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary"
+            >
+              Skip to main content
+            </a>
+            <SiteHeader />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+            <CommandPalette />
+            <SanjayNavigator />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

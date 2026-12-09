@@ -9,7 +9,7 @@ import { SectionContainer } from "@/components/ui/SectionContainer";
 export function ContactCTA() {
   return (
     <SectionContainer id="contact" divider>
-      <div className="relative overflow-hidden rounded-3xl border border-primary bg-primary p-8 text-white shadow-sm sm:p-12 lg:p-14">
+      <div className="relative overflow-hidden rounded-3xl border border-[#1f2937] bg-[#111827] p-8 text-white shadow-sm dark:border-[#334155] sm:p-12 lg:p-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.14em] text-secondary uppercase">
