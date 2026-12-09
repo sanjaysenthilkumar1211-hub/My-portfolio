@@ -24,7 +24,7 @@ export default function ExperiencePage() {
       />
 
       <SectionContainer>
-        <ExperienceTimeline items={experience} />
+        <ExperienceTimeline items={experience} headingLevel="h2" />
       </SectionContainer>
 
       <ContactCTA />

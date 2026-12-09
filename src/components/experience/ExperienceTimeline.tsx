@@ -4,12 +4,17 @@ import type { ExperienceEntry } from "@/content";
 
 interface ExperienceTimelineProps {
   items: readonly ExperienceEntry[];
+  headingLevel?: "h2" | "h3";
 }
 
 /**
  * Vertical editorial timeline presenting verified roles with progressive scroll reveals.
  */
-export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
+export function ExperienceTimeline({
+  items,
+  headingLevel = "h3",
+}: ExperienceTimelineProps) {
+  const HeadingTag = headingLevel;
   return (
     <ol className="relative space-y-6 border-l border-border-strong pl-6 sm:pl-8">
       {items.map((item, idx) => (
@@ -28,9 +33,9 @@ export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
                   <span className="inline-block rounded-md border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-ink-subtle uppercase">
                     {item.category}
                   </span>
-                  <h3 className="font-display mt-2.5 text-xl font-semibold text-primary">
+                  <HeadingTag className="font-display mt-2.5 text-xl font-semibold text-primary">
                     {item.role}
-                  </h3>
+                  </HeadingTag>
                   <p className="mt-1 text-sm font-medium text-accent">
                     {item.organization}
                   </p>

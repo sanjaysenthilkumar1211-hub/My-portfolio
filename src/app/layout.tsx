@@ -58,10 +58,10 @@ export function generateMetadata(): Metadata {
       siteName: profile.name.toUpperCase(),
       images: [
         {
-          url: assets.heroPoster,
-          width: 1200,
-          height: 900,
-          alt: `${profile.name} — ${profile.tagline} orbital sculpture`,
+          url: assets.heroOrbitFallback,
+          width: 960,
+          height: 960,
+          alt: `${profile.name} — ${profile.tagline} personal avatar and four orbital rings`,
         },
       ],
     },
@@ -69,7 +69,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title: `${profile.name.toUpperCase()} — ${profile.tagline}`,
       description: profile.professionalSummary,
-      images: [assets.heroPoster],
+      images: [assets.heroOrbitFallback],
     },
   };
 }
