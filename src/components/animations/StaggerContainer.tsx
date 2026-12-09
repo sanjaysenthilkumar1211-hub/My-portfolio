@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
 
 interface StaggerContainerProps {
   children: ReactNode;
@@ -17,7 +18,14 @@ export function StaggerContainer({
   const reducedMotion = useReducedMotion();
 
   if (reducedMotion) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div
+        className={cn("motion-reveal-safe", className)}
+        style={{ opacity: 1, transform: "none" }}
+      >
+        {children}
+      </div>
+    );
   }
 
   return (
@@ -33,7 +41,7 @@ export function StaggerContainer({
           },
         },
       }}
-      className={className}
+      className={cn("motion-reveal-safe", className)}
     >
       {children}
     </motion.div>
@@ -49,7 +57,14 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   const reducedMotion = useReducedMotion();
 
   if (reducedMotion) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div
+        className={cn("motion-reveal-safe", className)}
+        style={{ opacity: 1, transform: "none" }}
+      >
+        {children}
+      </div>
+    );
   }
 
   return (
@@ -62,10 +77,9 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
           transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
         },
       }}
-      className={className}
+      className={cn("motion-reveal-safe", className)}
     >
       {children}
     </motion.div>
   );
 }
-

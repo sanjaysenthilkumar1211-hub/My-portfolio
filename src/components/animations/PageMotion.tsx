@@ -9,7 +9,8 @@ interface PageMotionProps {
 }
 
 /**
- * Controlled route entrance transition honoring prefers-reduced-motion.
+ * Controlled route entrance transition honoring prefers-reduced-motion
+ * while keeping initial SSR markup immediately visible at opacity: 1.
  */
 export function PageMotion({ children, className }: PageMotionProps) {
   const reducedMotion = useReducedMotion();
@@ -20,13 +21,12 @@ export function PageMotion({ children, className }: PageMotionProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 1, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
     </motion.div>
   );
 }
-

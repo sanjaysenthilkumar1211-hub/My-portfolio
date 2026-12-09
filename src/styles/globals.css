@@ -135,6 +135,11 @@ h4,
     scroll-behavior: auto;
   }
 
+  .motion-reveal-safe {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

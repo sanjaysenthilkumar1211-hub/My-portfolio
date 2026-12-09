@@ -124,6 +124,8 @@ export interface AssetManifest {
   readonly heroModel: string;
   readonly heroPoster: string;
   readonly heroAvatar: string;
+  readonly heroOrbitTexture: string;
+  readonly heroOrbitFallback: string;
   readonly profilePhoto: string | null;
   readonly resumePdf: string | null;
 }
