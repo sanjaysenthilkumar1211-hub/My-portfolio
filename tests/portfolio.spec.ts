@@ -152,14 +152,34 @@ test.describe("Portfolio functional, responsive, 3D, AI, and security checks", (
     await expect(page).toHaveURL(/\/work\/edgefusionnet$/);
   });
 
-  test("hero renders Sanjay's portrait photograph cleanly with brand mark", async ({
+  test("hero renders interactive 3D-perspective avatar that responds to pointer movement", async ({
     page,
   }) => {
     await page.goto("/");
-    const portrait = page.locator('img[alt*="Portrait of Sanjay S."]');
-    await expect(portrait).toBeVisible();
-    const loaded = await portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    const avatarCard = page.getByTestId("interactive-hero-avatar");
+    const avatarImg = page.locator('img[alt*="avatar portrait of Sanjay S."]');
+    await expect(avatarCard).toBeVisible();
+    await expect(avatarImg).toBeVisible();
+
+    const loaded = await avatarImg.evaluate(
+      (img: HTMLImageElement) => img.complete && img.naturalWidth > 0
+    );
     expect(loaded).toBe(true);
+
+    await page.mouse.move(1350, 200);
+    await page.waitForTimeout(250);
+    const transformRight = await avatarCard.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+
+    await page.mouse.move(100, 650);
+    await page.waitForTimeout(250);
+    const transformLeft = await avatarCard.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+
+    expect(transformRight).not.toBe("none");
+    expect(transformRight).not.toBe(transformLeft);
   });
 
   test("SANJAY AI Navigator opens, validates empty prompt, and handles unconfigured state honestly", async ({

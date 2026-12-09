@@ -123,6 +123,7 @@ export interface AssetManifest {
   readonly brandEmblem: string;
   readonly heroModel: string;
   readonly heroPoster: string;
+  readonly heroAvatar: string;
   readonly profilePhoto: string | null;
   readonly resumePdf: string | null;
 }

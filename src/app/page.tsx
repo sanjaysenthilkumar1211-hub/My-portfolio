@@ -55,19 +55,12 @@ const IDENTITY_PILLARS = [
 export default function HomePage() {
   const resumePath = profile.resumePdf ?? "/resume.pdf";
   const hasResumePdf = hasPublicAsset(resumePath);
-  const profilePhotoPath = profile.profileImage ?? "/images/profile.jpg";
-  const hasProfilePhoto = hasPublicAsset(profilePhotoPath);
   const primaryDegree = education[0];
 
   return (
     <PageTransitionWrapper>
       {/* Section 01 — Hero */}
-      <HeroSection
-        hasResumePdf={hasResumePdf}
-        resumePath={resumePath}
-        hasProfilePhoto={hasProfilePhoto}
-        profilePhotoPath={profilePhotoPath}
-      />
+      <HeroSection hasResumePdf={hasResumePdf} resumePath={resumePath} />
 
       {/* Section 02 — Professional Identity */}
       <SectionContainer spacing="tight" className="bg-surface">
