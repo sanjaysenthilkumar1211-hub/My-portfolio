@@ -1,20 +1,31 @@
-import { ArrowRight, Clock, Download, GraduationCap } from "lucide-react";
-import { SignatureExperience } from "@/components/3d/SignatureExperience";
+import Image from "next/image";
+import { ArrowRight, Clock, Download, GraduationCap, MapPin } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { ConceptualAssetCaption } from "@/components/ui/ConceptualAssetCaption";
-import { profile } from "@/content";
+import { assets, profile } from "@/content";
 
 interface HeroSectionProps {
   hasResumePdf: boolean;
   resumePath: string;
+  hasProfilePhoto: boolean;
+  profilePhotoPath: string;
 }
 
 /**
- * Homepage Section 01 — Two-column editorial hero pairing Motion entrances
- * with the interactive Three.js / React Three Fiber orbital sculpture and static poster fallback.
+ * Homepage Section 01 — Two-column editorial hero featuring Sanjay's portrait
+ * with Motion entrances and fallback to the brand poster if the photo is absent.
  */
-export function HeroSection({ hasResumePdf, resumePath }: HeroSectionProps) {
+export function HeroSection({
+  hasResumePdf,
+  resumePath,
+  hasProfilePhoto,
+  profilePhotoPath,
+}: HeroSectionProps) {
+  const heroImageSrc = hasProfilePhoto ? profilePhotoPath : assets.heroPoster;
+  const heroImageAlt = hasProfilePhoto
+    ? `Portrait of ${profile.name} — ${profile.tagline}`
+    : "Editorial 3D orbital chrome and architectural glass sculpture representing Ideas into Intelligence";
+
   return (
     <section className="editorial-grid-bg border-b border-border">
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-24">
@@ -77,14 +88,39 @@ export function HeroSection({ hasResumePdf, resumePath }: HeroSectionProps) {
 
         <div className="lg:col-span-5">
           <Reveal y={16} delay={0.1}>
-            <div className="editorial-card relative overflow-hidden rounded-3xl p-4 sm:p-5">
-              <SignatureExperience />
-
-              <div className="mt-4 flex flex-col gap-1.5 px-1 sm:flex-row sm:items-center sm:justify-between">
-                <ConceptualAssetCaption
-                  compact
-                  caption="Interactive 3D orbital sculpture · Move pointer or scroll."
+            <div className="editorial-card relative mx-auto max-w-[400px] overflow-hidden rounded-3xl p-4 sm:p-5 lg:ml-auto">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-background">
+                <Image
+                  src={heroImageSrc}
+                  alt={heroImageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 400px"
+                  className="object-cover object-top"
                 />
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-xl border border-border bg-surface/90 px-3 py-1.5 backdrop-blur-xs">
+                  <Image
+                    src={assets.brandEmblem}
+                    alt={`${profile.name} emblem`}
+                    width={20}
+                    height={20}
+                    priority
+                    className="rounded-xs"
+                  />
+                  <span className="font-display text-xs font-semibold tracking-tight text-primary">
+                    {profile.tagline}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-2 px-1 text-xs text-ink-subtle">
+                <span className="font-display font-semibold text-primary">
+                  {profile.name}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <span>{profile.location}</span>
+                </span>
               </div>
             </div>
           </Reveal>

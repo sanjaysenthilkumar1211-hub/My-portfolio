@@ -98,13 +98,13 @@ export default function AboutPage() {
           <aside className="space-y-6 lg:col-span-5">
             <div className="editorial-card rounded-2xl p-6 sm:p-8">
               {hasProfilePhoto ? (
-                <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-background">
+                <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-background">
                   <Image
                     src={profilePhotoPath}
                     alt={`Portrait of ${profile.name}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
               ) : (

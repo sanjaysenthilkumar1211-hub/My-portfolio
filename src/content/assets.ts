@@ -9,7 +9,7 @@ export const assets = {
   brandEmblem: "/images/brand-mark.svg",
   heroModel: "/models/signature-orbital.glb",
   heroPoster: "/images/hero-3d-poster.jpg",
-  profilePhoto: null,
+  profilePhoto: "/images/profile.jpg",
   resumePdf: null,
 } satisfies AssetManifest;
 

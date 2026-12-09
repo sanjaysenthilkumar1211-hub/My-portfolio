@@ -152,18 +152,14 @@ test.describe("Portfolio functional, responsive, 3D, AI, and security checks", (
     await expect(page).toHaveURL(/\/work\/edgefusionnet$/);
   });
 
-  test("hero 3D mounts WebGL canvas normally and falls back to static poster under reduced motion", async ({
+  test("hero renders Sanjay's portrait photograph cleanly with brand mark", async ({
     page,
   }) => {
     await page.goto("/");
-    const heroBox = page.getByLabel("Interactive 3D orbital signature sculpture");
-    await expect(heroBox).toBeVisible();
-    await expect(heroBox.locator("canvas")).toBeVisible({ timeout: 10_000 });
-
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(heroBox.locator("canvas")).toHaveCount(0);
-    await expect(heroBox.locator('img[src*="hero-3d-poster"]')).toBeVisible();
+    const portrait = page.locator('img[alt*="Portrait of Sanjay S."]');
+    await expect(portrait).toBeVisible();
+    const loaded = await portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    expect(loaded).toBe(true);
   });
 
   test("SANJAY AI Navigator opens, validates empty prompt, and handles unconfigured state honestly", async ({

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Briefcase, Code2, Cpu, Globe } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
@@ -63,7 +62,12 @@ export default function HomePage() {
   return (
     <PageTransitionWrapper>
       {/* Section 01 — Hero */}
-      <HeroSection hasResumePdf={hasResumePdf} resumePath={resumePath} />
+      <HeroSection
+        hasResumePdf={hasResumePdf}
+        resumePath={resumePath}
+        hasProfilePhoto={hasProfilePhoto}
+        profilePhotoPath={profilePhotoPath}
+      />
 
       {/* Section 02 — Professional Identity */}
       <SectionContainer spacing="tight" className="bg-surface">
@@ -152,31 +156,17 @@ export default function HomePage() {
 
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="editorial-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8">
-              {hasProfilePhoto ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-background">
-                  <Image
-                    src={profilePhotoPath}
-                    alt={`Portrait of ${profile.name}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="rounded-xl border border-dashed border-border-strong bg-background/70 p-6">
-                  <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-                    Brand Statement
-                  </p>
-                  <p className="font-display mt-3 text-xl font-semibold leading-snug text-primary">
-                    &ldquo;{profile.brandStatement}&rdquo;
-                  </p>
-                  <p className="mt-4 text-xs text-ink-subtle">
-                    Portrait photograph optional — add{" "}
-                    <code className="text-primary">public/images/profile.jpg</code> when
-                    ready.
-                  </p>
-                </div>
-              )}
+              <div className="rounded-xl border border-border bg-background/70 p-6">
+                <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+                  Brand Statement
+                </p>
+                <p className="font-display mt-3 text-xl font-semibold leading-snug text-primary">
+                  &ldquo;{profile.brandStatement}&rdquo;
+                </p>
+                <p className="mt-4 text-xs text-ink-subtle">
+                  {profile.location} · {profile.tagline}
+                </p>
+              </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href="/about" variant="primary" size="sm">
